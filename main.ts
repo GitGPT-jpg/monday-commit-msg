@@ -19,6 +19,5 @@ if (LINE.split(/[.!?]/).filter(Boolean).length > 1) throw new Error("line must b
 
 mkdirSync(dirname(OUT_PATH), { recursive: true });
 writeFileSync(OUT_PATH, LINE, "utf8");
-// Keep a copy beside the script so the entry is inspectable in the repo.
-writeFileSync(resolve(SCRIPT_DIR, "entry.txt"), LINE, "utf8");
+// No copy beside the script: the grading sandbox mounts the repo read-only.
 console.log(`wrote ${LINE.length} chars to ${OUT_PATH}`);
